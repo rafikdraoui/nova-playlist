@@ -16,7 +16,7 @@ def main() -> None:
         sys.exit(1)
 
     for song in songs:
-        print(f"{song.time}  {song.artist} — {song.title}")
+        print(song)
 
 
 def parse_args() -> argparse.Namespace:

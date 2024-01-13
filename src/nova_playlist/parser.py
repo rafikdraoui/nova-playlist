@@ -10,6 +10,9 @@ class Song:
     title: str
     time: str
 
+    def __str__(self) -> str:
+        return f"{self.time}  {self.artist} — {self.title}"
+
 
 class NovaParser(HTMLParser):
     """Extract information about recently played songs from Radio Nova's
