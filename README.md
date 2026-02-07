@@ -15,7 +15,7 @@ _Ergo_ this little program.
 ## Installation
 
 The package is available on the Python Package Index (PyPI) as [nova-playlist][].
-The recommended way of installing it is with [pipx][].
+It exposes a `nova` executable.
 
 Python 3.9 or above is required, along with a IANA timezone database on your system.
 Unix-y systems should alreay have it, otherwise you can try installing `tzdata` from PyPI.
@@ -49,5 +49,4 @@ But so far, so good!
 
 [Radio Nova]: https://www.nova.fr/radios/nova-la-nuit/
 [nova-playlist]: https://pypi.org/project/nova-playlist/
-[pipx]: https://pypa.github.io/pipx/
 [song-history]: https://www.nova.fr/radios/radio-nova/
