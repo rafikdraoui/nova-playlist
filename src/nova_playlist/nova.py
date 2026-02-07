@@ -1,7 +1,8 @@
 import zoneinfo
 from datetime import datetime, timedelta
+from importlib.metadata import version
 from urllib.error import HTTPError, URLError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from .parser import NovaParser, Song
 
@@ -9,9 +10,18 @@ from .parser import NovaParser, Song
 def get_playlist(url: str, local_tz: zoneinfo.ZoneInfo, offset: int) -> list[Song]:
 
     try:
-        # The `data` kwarg is needed to force a POST request. Using POST ensures
-        # that the CDN cache is bypassed and that the latest content is retrieved.
-        with urlopen(url, data=b"") as resp:
+        # Using POST ensures that the CDN cache is bypassed and that the latest
+        # content is retrieved.
+        request = Request(
+            url=url,
+            headers={"User-Agent": f"nova-playlist/{version('nova-playlist')}"},
+            method="POST",
+        )
+    except ValueError as exc:
+        raise NovaError(f"Invalid playlist URL: {url}") from exc
+
+    try:
+        with urlopen(request) as resp:
             raw_data = resp.read()
     except HTTPError as exc:
         raise NovaError(f"Error response from {url} with code {exc.code}") from exc

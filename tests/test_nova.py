@@ -1,5 +1,6 @@
 import random
 import zoneinfo
+from importlib.metadata import version
 from urllib.error import URLError
 
 import pytest
@@ -51,7 +52,11 @@ def test_get_playlist(timezone, offset, expected_time, httpserver):
             </body>
         </html>
     """
-    httpserver.expect_request(uri="/", method="POST").respond_with_data(data)
+    httpserver.expect_request(
+        uri="/",
+        method="POST",
+        headers={"User-Agent": f"nova-playlist/{version('nova-playlist')}"},
+    ).respond_with_data(data)
     playlist_url = httpserver.url_for("/")
 
     songs = get_playlist(playlist_url, timezone, offset)
