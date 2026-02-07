@@ -115,9 +115,7 @@ def test_get_playlist__unicode_decode_error(httpserver):
                 </div>
             </body>
         </html>
-    """.encode(
-        "utf-16"
-    )
+    """.encode("utf-16")
     httpserver.expect_request(uri="/", method="POST").respond_with_data(data)
     playlist_url = httpserver.url_for("/")
 

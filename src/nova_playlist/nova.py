@@ -43,5 +43,4 @@ def localize(song_time: str, local_tz: zoneinfo.ZoneInfo, offset: int) -> str:
     return display_time.strftime("%H:%M")
 
 
-class NovaError(RuntimeError):
-    ...
+class NovaError(RuntimeError): ...
