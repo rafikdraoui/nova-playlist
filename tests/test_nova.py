@@ -4,6 +4,7 @@ from importlib.metadata import version
 from urllib.error import URLError
 
 import pytest
+from pytest_httpserver import HTTPServer
 
 from nova_playlist.nova import NovaError, get_playlist, localize
 from nova_playlist.parser import Song
@@ -21,7 +22,7 @@ paris_tz = zoneinfo.ZoneInfo("Europe/Paris")
         ("01:23", paris_tz, -16, "01:07"),
     ],
 )
-def test_localize(time, timezone, offset, expected):
+def test_localize(time: str, timezone: zoneinfo.ZoneInfo, offset: int, expected: str):
     assert localize(time, timezone, offset) == expected
 
 
@@ -33,7 +34,12 @@ def test_localize(time, timezone, offset, expected):
         (paris_tz, -6, "03:01"),
     ],
 )
-def test_get_playlist(timezone, offset, expected_time, httpserver):
+def test_get_playlist(
+    timezone: zoneinfo.ZoneInfo,
+    offset: int,
+    expected_time: str,
+    httpserver: HTTPServer,
+):
     data = b"""
         <html>
             <body>
@@ -89,7 +95,7 @@ def test_get_playlist__server_unavailable():
     assert isinstance(exc_info.value.__cause__, URLError)
 
 
-def test_get_playlist__error_response(httpserver):
+def test_get_playlist__error_response(httpserver: HTTPServer):
     httpserver.expect_request(uri="/", method="POST").respond_with_data(
         "Something went wrong", status=500
     )
@@ -102,7 +108,7 @@ def test_get_playlist__error_response(httpserver):
     assert exc_info.match("code 500")
 
 
-def test_get_playlist__unicode_decode_error(httpserver):
+def test_get_playlist__unicode_decode_error(httpserver: HTTPServer):
     data = """
         <html>
             <body>

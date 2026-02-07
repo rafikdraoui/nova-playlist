@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from nova_playlist.parser import NovaParser, Song, has_class, is_complete_song
+from nova_playlist.parser import NovaParser, Song, TagAttr, has_class, is_complete_song
 
 datadir = Path(__file__).parent / "testdata"
 
@@ -118,7 +118,7 @@ def test_real_data():
         ("hello", [("aria-label", "hello")], False),
     ],
 )
-def test_has_class(name, attrs, expected):
+def test_has_class(name: str, attrs: list[TagAttr], expected: bool):
     assert has_class(name, attrs) == expected
 
 
@@ -131,5 +131,5 @@ def test_has_class(name, attrs, expected):
         ({"artist": "hello", "title": "world", "time": ""}, False),
     ],
 )
-def test_is_complete_song(data, expected):
+def test_is_complete_song(data: dict[str, str], expected: bool):
     assert is_complete_song(data) == expected
