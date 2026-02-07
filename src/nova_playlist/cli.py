@@ -1,6 +1,7 @@
 import argparse
 import sys
 import zoneinfo
+from importlib.metadata import version
 
 from .nova import NovaError, get_playlist
 
@@ -43,6 +44,11 @@ def parse_args() -> argparse.Namespace:
         default="https://www.nova.fr/radios/radio-nova/",
         type=str,
         help="URL where the playlist can be found",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"nova-playlist v{version('nova-playlist')}",
     )
     return parser.parse_args()
 
