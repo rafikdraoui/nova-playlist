@@ -90,8 +90,7 @@ def test_parser_incomplete_data():
 
 
 def test_real_data():
-    with open(datadir / "actual-full-page.html", encoding="utf-8") as f:
-        data = f.read()
+    data = Path(datadir / "actual-full-page.html").read_text(encoding="utf-8")
 
     parser = NovaParser()
     parser.feed(data)
@@ -112,7 +111,7 @@ def test_real_data():
 
 
 @pytest.mark.parametrize(
-    ["name", "attrs", "expected"],
+    ("name", "attrs", "expected"),
     [
         ("hello", [("class", "hello")], True),
         ("hello", [("class", "world")], False),
@@ -124,7 +123,7 @@ def test_has_class(name, attrs, expected):
 
 
 @pytest.mark.parametrize(
-    ["data", "expected"],
+    ("data", "expected"),
     [
         ({"artist": "hello", "title": "world", "time": "01:23"}, True),
         ({"artist": "hello", "time": "01:23"}, False),
