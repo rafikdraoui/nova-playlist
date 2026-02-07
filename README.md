@@ -17,7 +17,7 @@ _Ergo_ this little program.
 The package is available on the Python Package Index (PyPI) as [nova-playlist][].
 It exposes a `nova` executable.
 
-Python 3.9 or above is required, along with a IANA timezone database on your system.
+Python 3.13 or above is required, along with a IANA timezone database on your system.
 Unix-y systems should alreay have it, otherwise you can try installing `tzdata` from PyPI.
 
 ## Usage

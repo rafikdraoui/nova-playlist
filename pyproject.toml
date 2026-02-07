@@ -4,12 +4,12 @@ version = "0.5.0.dev"
 description = "Display information about the songs that recently played on Radio Nova"
 authors = [{ name = "Rafik Draoui", email = "rafik@rafik.ca" }]
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.13"
 license = "MIT"
 dependencies = []
 
 [dependency-groups]
-dev = ["pytest==7.4.0", "pytest-httpserver==1.0.8"]
+dev = ["pytest", "pytest-httpserver"]
 
 [project.urls]
 source = "https://github.com/rafikdraoui/nova-playlist.git"
