@@ -1,3 +1,4 @@
+import re
 import zoneinfo
 from datetime import datetime, timedelta
 from importlib.metadata import version
@@ -5,6 +6,8 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from .parser import NovaParser, Song
+
+song_time_re = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
 
 
 def get_playlist(url: str, local_tz: zoneinfo.ZoneInfo, offset: int) -> list[Song]:
@@ -42,6 +45,9 @@ def get_playlist(url: str, local_tz: zoneinfo.ZoneInfo, offset: int) -> list[Son
 
 
 def localize(song_time: str, local_tz: zoneinfo.ZoneInfo, offset: int) -> str:
+    if song_time_re.fullmatch(song_time) is None:
+        return f"[invalid time: {song_time!r}]"
+
     hour, minute = song_time.split(":")
 
     paris_time = datetime.now(tz=zoneinfo.ZoneInfo("Europe/Paris"))

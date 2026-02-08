@@ -17,9 +17,18 @@ paris_tz = zoneinfo.ZoneInfo("Europe/Paris")
 @pytest.mark.parametrize(
     ("time", "timezone", "offset", "expected"),
     [
+        ("00:00", paris_tz, 0, "00:00"),
+        ("23:59", paris_tz, 0, "23:59"),
         ("01:23", paris_tz, 0, "01:23"),
         ("01:23", paris_tz, 6, "01:29"),
         ("01:23", paris_tz, -16, "01:07"),
+        ("01:23:45", paris_tz, 0, "[invalid time: '01:23:45']"),
+        ("01:23foo", paris_tz, 0, "[invalid time: '01:23foo']"),
+        ("24:00", paris_tz, 0, "[invalid time: '24:00']"),
+        ("12:60", paris_tz, 0, "[invalid time: '12:60']"),
+        ("0123", paris_tz, 0, "[invalid time: '0123']"),
+        (":", paris_tz, 0, "[invalid time: ':']"),
+        ("", paris_tz, 0, "[invalid time: '']"),
     ],
 )
 def test_localize(time: str, timezone: zoneinfo.ZoneInfo, offset: int, expected: str):
