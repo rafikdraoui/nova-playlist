@@ -31,7 +31,9 @@ paris_tz = zoneinfo.ZoneInfo("Europe/Paris")
         ("", paris_tz, 0, "[invalid time: '']"),
     ],
 )
-def test_localize(time: str, timezone: zoneinfo.ZoneInfo, offset: int, expected: str):
+def test_localize(
+    time: str, timezone: zoneinfo.ZoneInfo, offset: int, expected: str
+) -> None:
     assert localize(time, timezone, offset) == expected
 
 
@@ -48,7 +50,7 @@ def test_get_playlist(
     offset: int,
     expected_time: str,
     httpserver: HTTPServer,
-):
+) -> None:
     data = b"""
         <html>
             <body>
@@ -85,7 +87,7 @@ def test_get_playlist(
     ]
 
 
-def test_get_playlist__invalid_url():
+def test_get_playlist__invalid_url() -> None:
     playlist_url = "invalid-url"
     with pytest.raises(NovaError) as exc_info:
         get_playlist(playlist_url, paris_tz, 0)
@@ -93,7 +95,7 @@ def test_get_playlist__invalid_url():
     assert isinstance(exc_info.value.__cause__, ValueError)
 
 
-def test_get_playlist__server_unavailable():
+def test_get_playlist__server_unavailable() -> None:
     # Hopefully nothing is listening on that random port
     port = random.randint(12345, 2**16 - 1)
     playlist_url = f"http://localhost:{port}"
@@ -104,7 +106,7 @@ def test_get_playlist__server_unavailable():
     assert isinstance(exc_info.value.__cause__, URLError)
 
 
-def test_get_playlist__error_response(httpserver: HTTPServer):
+def test_get_playlist__error_response(httpserver: HTTPServer) -> None:
     httpserver.expect_request(uri="/", method="POST").respond_with_data(
         "Something went wrong", status=500
     )
@@ -117,7 +119,7 @@ def test_get_playlist__error_response(httpserver: HTTPServer):
     assert exc_info.match("code 500")
 
 
-def test_get_playlist__unicode_decode_error(httpserver: HTTPServer):
+def test_get_playlist__unicode_decode_error(httpserver: HTTPServer) -> None:
     data = """
         <html>
             <body>

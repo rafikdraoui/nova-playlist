@@ -7,7 +7,7 @@ from nova_playlist.parser import NovaParser, Song, TagAttr, has_class, is_comple
 datadir = Path(__file__).parent / "testdata"
 
 
-def test_parser():
+def test_parser() -> None:
     data = """
         <html>
             <body>
@@ -49,7 +49,7 @@ def test_parser():
     ]
 
 
-def test_parser_incomplete_data():
+def test_parser_incomplete_data() -> None:
     # As above, but missing markup for title of first song
     data = """
         <html>
@@ -89,7 +89,7 @@ def test_parser_incomplete_data():
     ]
 
 
-def test_real_data():
+def test_real_data() -> None:
     data = Path(datadir / "actual-full-page.html").read_text(encoding="utf-8")
 
     parser = NovaParser()
@@ -118,7 +118,7 @@ def test_real_data():
         ("hello", [("aria-label", "hello")], False),
     ],
 )
-def test_has_class(name: str, attrs: list[TagAttr], expected: bool):
+def test_has_class(name: str, attrs: list[TagAttr], expected: bool) -> None:
     assert has_class(name, attrs) == expected
 
 
@@ -131,5 +131,5 @@ def test_has_class(name: str, attrs: list[TagAttr], expected: bool):
         ({"artist": "hello", "title": "world", "time": ""}, False),
     ],
 )
-def test_is_complete_song(data: dict[str, str], expected: bool):
+def test_is_complete_song(data: dict[str, str], expected: bool) -> None:
     assert is_complete_song(data) == expected
