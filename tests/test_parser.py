@@ -11,30 +11,20 @@ def test_parser() -> None:
     data = """
         <html>
             <body>
-                <div class="wwtt_content">
-                <p class="time">03:07</p>
-                <div class="wwtt_right">
-                    <div class="wwtt_imgcontent">
-                    <a class="img_wwtt">
-                        <img src="." />
-                    </a>
+                <div class="wwt-play-item">
+                    <span class="wwt-play-time">03:07</span>
+                    <div class="wwt-play-meta">
+                        <a class="wwt-play-title wwt-track-link">SUNFLOWER RIVER BLUES</a>
+                        <a class="wwt-play-artist wwt-track-link">JOHN FAHEY</a>
                     </div>
-                    <h2><a>JOHN FAHEY</a></h2>
-                    <p>SUNFLOWER RIVER BLUES</p>
-                </div>
                 </div>
 
-                <div class="wwtt_content">
-                <p class="time">03:05</p>
-                <div class="wwtt_right">
-                    <div class="wwtt_imgcontent">
-                    <a class="img_wwtt">
-                        <img src="." />
-                    </a>
+                <div class="wwt-play-item">
+                    <span class="wwt-play-time">03:05</span>
+                    <div class="wwt-play-meta">
+                        <a class="wwt-track-link wwt-play-title"> FUNERAL DO LAVRADOR </a>
+                        <span class="wwt-play-artist">ZELIA BARBOSA</span>
                     </div>
-                    <h2><a>ZELIA BARBOSA</a></h2>
-                    <p>FUNERAL DO LAVRADOR</p>
-                </div>
                 </div>
             </body>
         </html>
@@ -49,43 +39,58 @@ def test_parser() -> None:
     ]
 
 
-def test_parser_incomplete_data() -> None:
-    # As above, but missing markup for title of first song
-    data = """
+@pytest.mark.parametrize(
+    "title", ["", '<a class="wwt-play-title wwt-track-link">   </a>']
+)
+def test_parser_incomplete_data(title: str) -> None:
+    # As above, but the first song's title is missing or blank.
+    data = f"""
         <html>
             <body>
-                <div class="wwtt_content">
-                <p class="time">03:07</p>
-                <div class="wwtt_right">
-                    <div class="wwtt_imgcontent">
-                    <a class="img_wwtt">
-                        <img src="." />
-                    </a>
+                <div class="wwt-play-item">
+                    <span class="wwt-play-time">03:07</span>
+                    <div class="wwt-play-meta">
+                        {title}
+                        <a class="wwt-play-artist wwt-track-link">JOHN FAHEY</a>
                     </div>
-                    <h2><a>JOHN FAHEY</a></h2>
-                </div>
                 </div>
 
-                <div class="wwtt_content">
-                <p class="time">03:05</p>
-                <div class="wwtt_right">
-                    <div class="wwtt_imgcontent">
-                    <a class="img_wwtt">
-                        <img src="." />
-                    </a>
+                <div class="wwt-play-item">
+                    <span class="wwt-play-time">03:05</span>
+                    <div class="wwt-play-meta">
+                        <a class="wwt-track-link wwt-play-title"> FUNERAL DO LAVRADOR </a>
+                        <span class="wwt-play-artist">ZELIA BARBOSA</span>
                     </div>
-                    <h2><a>ZELIA BARBOSA</a></h2>
-                    <p>FUNERAL DO LAVRADOR</p>
-                </div>
                 </div>
             </body>
         </html>
     """
+
     parser = NovaParser()
     parser.feed(data)
 
     assert parser.songs == [
         Song(artist="zelia barbosa", title="funeral do lavrador", time="03:05"),
+    ]
+
+
+def test_parser_appends_song_on_playlist_item_close() -> None:
+    parser = NovaParser()
+    parser.feed("""
+        <div class="wwt-play-item">
+            <span class="wwt-play-time">03:07</span>
+            <div class="wwt-play-meta">
+                <a class="wwt-play-title">SUNFLOWER RIVER BLUES</a>
+                <a class="wwt-play-artist">JOHN FAHEY</a>
+            </div>
+    """)
+
+    assert parser.songs == []
+
+    parser.feed("</div>")
+
+    assert parser.songs == [
+        Song(artist="john fahey", title="sunflower river blues", time="03:07"),
     ]
 
 
@@ -96,16 +101,30 @@ def test_real_data() -> None:
     parser.feed(data)
 
     expected = [
-        Song(artist="fatback band", title="feel my soul", time="03:13"),
-        Song(artist="shogun orchestra", title="jacmel", time="03:07"),
-        Song(artist="nepal", title="sundance", time="03:04"),
-        Song(artist="laura marling", title="soothing", time="03:00"),
-        Song(artist="reginald omas mamode iv", title="i guess", time="02:56"),
-        Song(artist="christophe", title="i sing for ...", time="02:53"),
-        Song(artist="alicia keys", title="feeling u feeling me", time="02:51"),
-        Song(artist="busta rhymes", title="everything remains raw", time="02:47"),
-        Song(artist="sarah maison", title="la nuit", time="02:44"),
-        Song(artist="the maytones", title="if loving you is wrong", time="02:40"),
+        Song(artist="josé gonzález", title="a perfect storm", time="17:49"),
+        Song(artist="sade", title="kiss of life", time="17:45"),
+        Song(artist="plaid", title="dancers", time="17:40"),
+        Song(artist="erykah badu", title="u don't have to call", time="17:38"),
+        Song(
+            artist="erykah badu`the alchemist`westside un",
+            title="no i.d. (feat. westside gunn)",
+            time="17:34",
+        ),
+        Song(artist="aretha franklin", title="a change is gonna come", time="17:30"),
+        Song(artist="fela kuti", title="he miss road", time="17:19"),
+        Song(artist="laventure", title="little dog", time="17:15"),
+        Song(artist="lion babe", title="hot honey (downtempo mix)", time="17:12"),
+        Song(artist="cypress hill", title="yo quiero fumar", time="17:09"),
+        Song(artist="pagan", title="paigon", time="17:06"),
+        Song(artist="curtis mayfield", title="the makings of you (live)", time="17:03"),
+        Song(artist="oko ebombo", title="african star", time="16:57"),
+        Song(artist="keith murray", title="candi bar", time="16:54"),
+        Song(artist="forever pavot", title="les cordes", time="16:51"),
+        Song(artist="minnie riperton", title="lovin'you", time="16:48"),
+        Song(artist="caribou", title="silver", time="16:42"),
+        Song(artist="marvin gaye", title="a funky space reincarnation", time="16:37"),
+        Song(artist="john clagier", title="icing", time="16:35"),
+        Song(artist="herbie hancock", title="watermelon man", time="16:31"),
     ]
     assert parser.songs == expected
 
@@ -114,6 +133,9 @@ def test_real_data() -> None:
     ("name", "attrs", "expected"),
     [
         ("hello", [("class", "hello")], True),
+        ("hello", [("class", "world hello")], True),
+        ("hello", [("class", "hello-world")], False),
+        ("hello", [("class", None)], False),
         ("hello", [("class", "world")], False),
         ("hello", [("aria-label", "hello")], False),
     ],

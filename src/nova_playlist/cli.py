@@ -41,7 +41,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "-u",
         "--url",
-        default="https://www.nova.fr/radios/radio-nova/",
+        default="https://www.nova.fr/cetait-quoi-ce-titre?radio=nova-lanuit",
         type=str,
         help="URL where the playlist can be found",
     )

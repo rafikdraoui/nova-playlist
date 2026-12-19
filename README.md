@@ -49,8 +49,7 @@ This can be somewhat brittle.
 Sometimes, the data stops being updated on the site.
 Or the data gets updated, but the timestamps are 11 minutes off from what's playing in the stream.
 Finally, if Radio Nova changes their HTML structure in any way, this could start failing miserably.
-But so far, so good!
 
 [nova-playlist]: https://pypi.org/project/nova-playlist/
-[radio nova]: https://www.nova.fr/radios/nova-la-nuit/
-[song-history]: https://www.nova.fr/radios/radio-nova/
+[radio nova]: https://www.nova.fr/radio/nova-lanuit
+[song-history]: https://www.nova.fr/cetait-quoi-ce-titre?radio=nova-lanuit

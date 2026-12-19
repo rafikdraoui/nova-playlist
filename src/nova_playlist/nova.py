@@ -13,12 +13,9 @@ song_time_re = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
 def get_playlist(url: str, local_tz: zoneinfo.ZoneInfo, offset: int) -> list[Song]:
 
     try:
-        # Using POST ensures that the CDN cache is bypassed and that the latest
-        # content is retrieved.
         request = Request(
             url=url,
             headers={"User-Agent": f"nova-playlist/{version('nova-playlist')}"},
-            method="POST",
         )
     except ValueError as exc:
         raise NovaError(f"Invalid playlist URL: {url}") from exc

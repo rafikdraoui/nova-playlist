@@ -53,25 +53,20 @@ def test_get_playlist(
 ) -> None:
     data = b"""
         <html>
-            <body>
-                <div class="wwtt_content">
-                <p class="time">03:07</p>
-                <div class="wwtt_right">
-                    <div class="wwtt_imgcontent">
-                    <a class="img_wwtt">
-                        <img src="." />
-                    </a>
-                    </div>
-                    <h2><a>BRIGITTE FONTAINE & ARESKI</a></h2>
-                    <p>C'EST NORMAL</p>
+          <body>
+            <div class="wwt-play-item">
+              <span class="wwt-play-time">03:07</span>
+                <div class="wwt-play-meta">
+                  <a class="wwt-play-title wwt-track-link">C'EST NORMAL</a>
+                  <a class="wwt-play-artist wwt-track-link">BRIGITTE FONTAINE &amp; ARESKI</a>
                 </div>
-                </div>
-            </body>
+              </div>
+          </body>
         </html>
     """
     httpserver.expect_request(
         uri="/",
-        method="POST",
+        method="GET",
         headers={"User-Agent": f"nova-playlist/{version('nova-playlist')}"},
     ).respond_with_data(data)
     playlist_url = httpserver.url_for("/")
@@ -107,7 +102,7 @@ def test_get_playlist__server_unavailable() -> None:
 
 
 def test_get_playlist__error_response(httpserver: HTTPServer) -> None:
-    httpserver.expect_request(uri="/", method="POST").respond_with_data(
+    httpserver.expect_request(uri="/", method="GET").respond_with_data(
         "Something went wrong", status=500
     )
     playlist_url = httpserver.url_for("/")
@@ -120,25 +115,8 @@ def test_get_playlist__error_response(httpserver: HTTPServer) -> None:
 
 
 def test_get_playlist__unicode_decode_error(httpserver: HTTPServer) -> None:
-    data = """
-        <html>
-            <body>
-                <div class="wwtt_content">
-                <p class="time">03:07</p>
-                <div class="wwtt_right">
-                    <div class="wwtt_imgcontent">
-                    <a class="img_wwtt">
-                        <img src="." />
-                    </a>
-                    </div>
-                    <h2><a>BRIGITTE FONTAINE & ARESKI</a></h2>
-                    <p>C'EST NORMAL</p>
-                </div>
-                </div>
-            </body>
-        </html>
-    """.encode("utf-16")
-    httpserver.expect_request(uri="/", method="POST").respond_with_data(data)
+    data = "<html></html>".encode("utf-16")
+    httpserver.expect_request(uri="/", method="GET").respond_with_data(data)
     playlist_url = httpserver.url_for("/")
 
     with pytest.raises(NovaError) as exc_info:
